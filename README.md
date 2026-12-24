@@ -2,6 +2,8 @@
 
 Professional portfolio of **Ravilla Vamsi Krishna**, a software engineer specialising in Java, Python, backend development, cloud security, ServiceNow, and Generative AI.
 
+**Live site:** https://vamsi-krishna-portfolio-chi.vercel.app
+
 ## About
 
 B.Tech Computer Science & Engineering graduate from KL University (2022–2026, CGPA 9.65) with a Cybersecurity specialization. Certified in AWS Cloud Practitioner, Red Hat Enterprise Application Development, and ServiceNow CSA + CAD.
