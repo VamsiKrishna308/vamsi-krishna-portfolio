@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ravilla Vamsi Krishna — Software Engineer specialising in Java, Python, backend development, cloud security and Generative AI.">
+<link rel="icon" href="data:,">
+<title>Ravilla Vamsi Krishna — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#0d1b2a; --muted:#526579;
+  --line:#d9e2ea; --accent:#0e7c7b; --accent2:#1457d9; --accent-soft:#e0f2f1;
+  --nav:rgba(244,246,248,.88); --shadow:0 18px 45px rgba(13,27,42,.10);
+  --hero-grad:linear-gradient(135deg,#0d1b2a 0%,#12314f 55%,#0e5f5e 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a121c; --surface:#111e2c; --surface2:#162635; --ink:#eef4f8; --muted:#a9bccb;
+    --line:#26394c; --accent:#2dd4bf; --accent2:#7aa8ff; --accent-soft:#123331;
+    --nav:rgba(10,18,28,.88); --shadow:0 18px 45px rgba(0,0,0,.35);
+    --hero-grad:linear-gradient(135deg,#08111c 0%,#102a44 55%,#0b4544 100%);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.7rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.15;margin:0}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font-weight:800;font-family:Sora,sans-serif;margin-right:auto;padding:.4rem 0}
+.monogram{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:var(--hero-grad);color:#fff;font-size:.82rem;letter-spacing:.04em}
+.brand small{display:block;font-family:Manrope,sans-serif;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.02em}
+nav.links{display:flex;gap:.25rem;align-items:center}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;padding:.65rem .7rem;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+nav.links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-cta{background:var(--accent);color:#fff!important;padding:.65rem 1rem!important;border-radius:999px!important}
+@media(max-width:820px){nav.links a:not(.keep){display:none}.brand small{display:none}}
+
+/* Hero */
+.hero{background:var(--hero-grad);color:#f2f7fa;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -120px -220px auto;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 130px rgba(255,255,255,.02)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .85fr;gap:3rem;padding:4.5rem 0 4rem;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.45rem .85rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.3rem);letter-spacing:-.03em;margin:1.2rem 0 .8rem}
+.hero .role{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700;color:#9be3dd;line-height:1.45}
+.hero .lede{margin-top:1.1rem;color:#c9d8e4;max-width:38rem;font-size:1.02rem}
+.hero-meta{margin-top:1.2rem;color:#aebfd0;font-size:.92rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:.95rem;transition:transform .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:#fff;color:#0d1b2a}
+.btn-teal{background:var(--accent);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:1.6rem;backdrop-filter:blur(8px)}
+.hero-card .big-mono{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-family:Sora,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.05em}
+.hero-card h2{font-size:1.15rem;margin:1rem 0 .3rem}
+.hero-card p{color:#b9cbda;font-size:.92rem}
+.hero-card ul{list-style:none;margin:1.1rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:.55rem;font-size:.9rem}
+.hero-card li{display:flex;justify-content:space-between;gap:1rem}
+.hero-card li span{color:#93a9bc}
+.hero-card li strong{text-align:right}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:2rem;padding:3rem 0 3.2rem}.hero-card{max-width:30rem}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:-2rem auto 0;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.3rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:Sora,sans-serif;font-size:1.9rem;letter-spacing:-.02em;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.45;display:block}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr;gap:.7rem}.stat{padding:1rem}.stat b{font-size:1.5rem}}
+
+/* Sections */
+section.block{padding:4.2rem 0 0}
+.sec-head{max-width:44rem;margin-bottom:1.8rem}
+.sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.02em;margin:.45rem 0 .6rem}
+.sec-head p{color:var(--muted)}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:1.2rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.7rem}
+.panel p+p{margin-top:1rem}
+.panel .muted{color:var(--muted)}
+.soft{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:.35rem .8rem;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:.86rem;font-weight:700}
+.panel h3{font-size:1.05rem;margin-bottom:.4rem}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+.focus{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.focus-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;position:relative;overflow:hidden}
+.focus-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.focus-card .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.85rem}
+.focus-card h3{font-size:1.18rem;margin:.5rem 0 .55rem}
+.focus-card p{color:var(--muted);font-size:.95rem}
+.focus-card .learn{margin-top:.9rem;background:var(--accent-soft);border-radius:12px;padding:.75rem .95rem;font-size:.88rem}
+@media(max-width:820px){.focus{grid-template-columns:1fr}}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem}
+.skill-group h3{font-size:1rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
+.skill-group h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);flex:0 0 10px}
+.skill-group .soft{margin-top:0}
+.skill-group .chip{font-weight:600;background:var(--bg)}
+@media(max-width:980px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.skills{grid-template-columns:1fr}}
+
+/* Projects */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+.filter{min-height:44px;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.filter:hover{color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.project.featured{grid-column:1/-1;background:var(--hero-grad);color:#eef4f8;border-color:transparent}
+.project .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.project.featured .tag{color:#9be3dd}
+.project h3{font-size:1.22rem;margin:.55rem 0 .6rem}
+.project p{color:var(--muted);font-size:.95rem}
+.project.featured p{color:#c9d8e4}
+.project ul{margin:.9rem 0 0;padding-left:1.15rem;color:var(--muted);font-size:.92rem;display:grid;gap:.35rem}
+.project.featured ul{color:#c9d8e4}
+.stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
+.stack span{font-size:.8rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.project.featured .stack span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#eef4f8}
+.proj-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.proj-links a{display:inline-flex;align-items:center;min-height:42px;padding:.55rem 1.05rem;border-radius:999px;font-weight:800;font-size:.88rem;text-decoration:none;background:var(--accent);color:#fff}
+.proj-links a.alt{background:transparent;color:var(--accent2);border:1px solid var(--line)}
+.project[hidden]{display:none}
+@media(max-width:820px){.projects{grid-template-columns:1fr}}
+
+/* Credentials */
+.cred-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem;align-items:start}
+.cert-list{display:grid;gap:.9rem}
+.cert{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.3rem}
+.cert .badge{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:Sora,sans-serif;font-weight:800;font-size:.78rem;text-align:center;line-height:1.1}
+.cert h3{font-size:1rem}
+.cert p{color:var(--muted);font-size:.88rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;position:relative;display:grid;gap:1.6rem}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.4rem;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.timeline .when{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--accent)}
+.timeline h3{font-size:1.05rem;margin:.25rem 0 .2rem}
+.timeline p{color:var(--muted);font-size:.92rem}
+@media(max-width:820px){.cred-grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{margin:4.5rem 0 0;background:var(--hero-grad);color:#f2f7fa;border-radius:28px;padding:3rem;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.02em;max-width:34rem}
+.contact p{color:#c9d8e4;margin-top:.9rem;max-width:36rem}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.contact-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1.1rem 1.2rem;text-decoration:none;color:#f2f7fa;display:block;min-height:44px}
+.contact-item span{display:block;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9be3dd;margin-bottom:.35rem}
+.contact-item strong{font-size:.94rem;word-break:break-word}
+a.contact-item:hover{background:rgba(255,255,255,.13)}
+.copy-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.6rem}
+.copy-msg{font-size:.9rem;color:#9be3dd;font-weight:700;min-height:1.4em}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}.contact{padding:2rem 1.5rem}}
+@media(max-width:520px){.contact-grid{grid-template-columns:1fr}}
+
+footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.6rem}
+.foot strong{color:var(--ink);font-family:Sora,sans-serif}
+.foot nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.foot a{color:var(--muted);font-weight:700;text-decoration:none;padding:.35rem 0;display:inline-block}
+.foot a:hover{color:var(--ink)}
+
+@media print{
+  header.nav,.filters,.cta-row,.copy-row,.foot nav{display:none!important}
+  body{background:#fff;color:#111}
+  .hero,.contact,.project.featured{background:#fff;color:#111;border:1px solid #ccc}
+  .hero .lede,.hero-meta,.contact p,.project.featured p,.project.featured ul{color:#333}
+  .reveal{opacity:1;transform:none}
+  section.block{padding-top:1.6rem}
+  .project,.panel,.focus-card,.skill-group,.cert,.stat{break-inside:avoid;box-shadow:none}
+  a{color:#111;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Ravilla Vamsi Krishna — back to top">
+      <span class="monogram" aria-hidden="true">RVK</span>
+      <span>Vamsi Krishna<small>Software Engineer</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a class="keep" href="#skills">Skills</a>
+      <a class="keep" href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#education">Education</a>
+      <a class="keep nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <span class="avail"><span class="dot" aria-hidden="true"></span> Available to join from January 2027</span>
+        <h1>Ravilla<br>Vamsi Krishna</h1>
+        <p class="role">Software Engineer | Java, Python, Backend,<br>Cloud Security &amp; Generative AI</p>
+        <p class="lede">I build secure backend applications and REST APIs with Spring Boot and Django, React interfaces, and ServiceNow applications — backed by AWS, Red Hat and ServiceNow certifications and a 9.65 CGPA in Computer Science with a Cybersecurity specialization.</p>
+        <p class="hero-meta"><span>Guntur, Andhra Pradesh, India</span><span>KL University, B.Tech CSE 2022–2026</span></p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="mailto:vamsiravilla308@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/vamsikrishnaravilla" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/VamsiKrishna308" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Profile summary">
+        <div class="big-mono" aria-hidden="true">RVK</div>
+        <h2>Backend-first, security-aware</h2>
+        <p>Layered architecture, JWT authentication and role-based access control — applied across campus platforms, e-commerce systems, cloud and enterprise workflows.</p>
+        <ul>
+          <li><span>Degree</span><strong>B.Tech CSE · 9.65 CGPA</strong></li>
+          <li><span>Specialization</span><strong>Cybersecurity</strong></li>
+          <li><span>Core stack</span><strong>Java · Python · React</strong></li>
+          <li><span>Certified</span><strong>AWS · Red Hat · ServiceNow</strong></li>
+          <li><span>Based in</span><strong>Guntur, India</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap stats" aria-label="Key highlights">
+    <div class="stat"><b>9.65</b><span>CGPA — B.Tech CSE, KL University</span></div>
+    <div class="stat"><b>4</b><span>Professional certifications — AWS, Red Hat, ServiceNow CSA &amp; CAD</span></div>
+    <div class="stat"><b>3,000+</b><span>Student records handled by the SEAP platform</span></div>
+    <div class="stat"><b>7+</b><span>Projects across backend, cloud security, ServiceNow &amp; AI</span></div>
+  </div>
+
+  <!-- About -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">About</p>
+        <h2>An engineer who builds the whole path — API to interface</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel reveal">
+          <p>B.Tech Computer Science &amp; Engineering graduate from <strong>KL University (2022–2026, CGPA 9.65)</strong> with a <strong>Cybersecurity specialization</strong>. I build Java/Spring Boot and Python/Django backend applications, REST APIs, and React interfaces, with hands-on work in JWT authentication, role-based access control, and MySQL.</p>
+          <p class="muted">Beyond core software engineering, I work with AWS cloud fundamentals, ServiceNow application development, and AI/Generative AI-assisted development — and I’m certified as an AWS Cloud Practitioner, a Red Hat Certified Enterprise Application Developer, and in ServiceNow CSA + CAD.</p>
+          <p class="muted">What ties it together: secure design by default, clean layered architecture, validated data, and documentation that makes systems easy to hand over.</p>
+        </div>
+        <div class="panel reveal">
+          <h3>How I work</h3>
+          <p class="muted">Strengths I bring to a team, beyond the tech stack:</p>
+          <div class="soft">
+            <span class="chip">Problem solving</span><span class="chip">Clear communication</span>
+            <span class="chip">Team collaboration</span><span class="chip">Adaptability</span>
+            <span class="chip">Attention to detail</span><span class="chip">Documentation</span>
+            <span class="chip">Time management</span><span class="chip">Willingness to learn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus -->
+  <section class="block" id="focus">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Focus areas</p>
+        <h2>Four areas, one secure-engineering mindset</h2>
+        <p>Each area is backed by shipped projects and, where relevant, professional certification.</p>
+      </div>
+      <div class="focus">
+        <article class="focus-card reveal">
+          <span class="num">01</span>
+          <h3>Backend &amp; Software Engineering</h3>
+          <p>Spring Boot and Django REST APIs with layered architecture, validation and exception handling — plus API testing, debugging, and Agile SDLC delivery with iterative reviews.</p>
+        </article>
+        <article class="focus-card reveal">
+          <span class="num">02</span>
+          <h3>Cloud &amp; Security</h3>
+          <p>AWS IAM, S3, EC2 and VPC with the shared responsibility model; encryption, JWT and RBAC; Wireshark traffic analysis, Linux, and networking fundamentals.</p>
+        </article>
+        <article class="focus-card reveal">
+          <span class="num">03</span>
+          <h3>ServiceNow</h3>
+          <p>Scoped applications with Business Rules, UI Policies, ACLs, Record Producers, and Flow Designer approvals — certified as both CSA and CAD.</p>
+        </article>
+        <article class="focus-card reveal">
+          <span class="num">04</span>
+          <h3>AI &amp; Generative AI</h3>
+          <p>CNN/OpenCV/Flask applications, LLM fundamentals, prompt engineering, and AI-assisted development used to ship working software.</p>
+          <p class="learn"><strong>Currently learning:</strong> AI agents, tool calling, embeddings, semantic search, and RAG.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Skills</p>
+        <h2>Technical toolkit</h2>
+        <p>Grouped the way I use them — from languages and backends to cloud, ServiceNow and AI.</p>
+      </div>
+      <div class="skills">
+        <div class="skill-group reveal"><h3>Languages</h3><div class="soft">
+          <span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">C</span></div></div>
+        <div class="skill-group reveal"><h3>Backend &amp; Web</h3><div class="soft">
+          <span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span><span class="chip">Django</span><span class="chip">REST APIs</span><span class="chip">JWT Authentication</span><span class="chip">React</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Flask</span></div></div>
+        <div class="skill-group reveal"><h3>Databases</h3><div class="soft">
+          <span class="chip">MySQL</span><span class="chip">MongoDB (basics)</span><span class="chip">DBMS</span><span class="chip">SQL queries</span></div></div>
+        <div class="skill-group reveal"><h3>Cloud &amp; Security</h3><div class="soft">
+          <span class="chip">AWS IAM</span><span class="chip">AWS S3</span><span class="chip">AWS EC2</span><span class="chip">AWS VPC</span><span class="chip">Docker (basic)</span><span class="chip">Linux</span><span class="chip">Wireshark</span><span class="chip">Encryption</span><span class="chip">RBAC</span><span class="chip">TCP/IP</span><span class="chip">TCP/UDP</span><span class="chip">OSI model</span><span class="chip">IP addressing</span><span class="chip">Routing fundamentals</span></div></div>
+        <div class="skill-group reveal"><h3>ServiceNow</h3><div class="soft">
+          <span class="chip">Platform administration</span><span class="chip">Application development</span><span class="chip">Scoped apps</span><span class="chip">Business Rules</span><span class="chip">UI Policies</span><span class="chip">ACLs</span><span class="chip">Record Producers</span><span class="chip">Flow Designer</span></div></div>
+        <div class="skill-group reveal"><h3>AI</h3><div class="soft">
+          <span class="chip">Generative AI</span><span class="chip">LLM fundamentals</span><span class="chip">Prompt engineering</span><span class="chip">AI-assisted development</span><span class="chip">CNN</span><span class="chip">OpenCV</span></div></div>
+        <div class="skill-group reveal"><h3>Tools &amp; Practices</h3><div class="soft">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Postman</span><span class="chip">VS Code</span><span class="chip">Vercel</span><span class="chip">OOP</span><span class="chip">DSA</span><span class="chip">SDLC</span><span class="chip">Agile</span><span class="chip">Debugging</span><span class="chip">Unit testing</span><span class="chip">Documentation</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Projects</p>
+        <h2>Selected work</h2>
+        <p>Seven projects spanning backend platforms, cloud security, ServiceNow workflows and applied AI. Filter by area:</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by area">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
+        <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; Security</button>
+        <button class="filter" type="button" data-filter="servicenow" aria-pressed="false">ServiceNow</button>
+        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+      </div>
+      <p class="mono" id="filter-status" aria-live="polite" style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">Showing all 7 projects</p>
+
+      <div class="projects" id="project-grid">
+        <article class="project featured" data-cat="software">
+          <span class="tag">Featured · Software</span>
+          <h3>Student Extracurricular Achievement Platform (SEAP)</h3>
+          <p>A campus platform managing <strong>3,000+ student records</strong>, built end to end — secure APIs, role-based access, and a React front end.</p>
+          <ul>
+            <li>REST APIs with JWT authentication, RBAC, email notifications and payment-related modules</li>
+            <li>React UI components connected to the Spring Boot backend</li>
+            <li>SQL data-integrity validation across student records</li>
+            <li>Delivered through Agile SDLC with iterative reviews</li>
+          </ul>
+          <div class="stack"><span>Java</span><span>Spring Boot</span><span>React</span><span>MySQL</span><span>JWT</span><span>REST APIs</span></div>
+        </article>
+
+        <article class="project" data-cat="ai software">
+          <span class="tag">AI · Hackathon</span>
+          <h3>The One-Person Back Office</h3>
+          <p>Built for the <strong>ACE Builders Hackathon 2026</strong> — an AI-assisted application created with Generative AI tools and prompt engineering, deployed live on Vercel.</p>
+          <div class="stack"><span>Generative AI</span><span>Prompt engineering</span><span>AI-assisted development</span><span>Vercel</span></div>
+          <div class="proj-links">
+            <a href="https://ace-hackathon.vercel.app" target="_blank" rel="noopener">Live app ↗</a>
+            <a class="alt" href="https://github.com/VamsiKrishna308/ace-hackathon" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project" data-cat="software">
+          <span class="tag">Software</span>
+          <h3>E-commerce Multi-Filter Application</h3>
+          <p>Product discovery with combined filters and sorting, built on clean controller / service / repository layers.</p>
+          <ul>
+            <li>JPA Specifications combining category, price-range and minimum-rating filters, plus four sort options</li>
+            <li>Validation and exception handling across the API</li>
+            <li>React front end for browsing and filtering</li>
+          </ul>
+          <div class="stack"><span>Java</span><span>Spring Boot</span><span>JPA</span><span>MySQL</span><span>React</span></div>
+          <div class="proj-links"><a class="alt" href="https://github.com/VamsiKrishna308/ecommerce-multi-filter-app" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+        </article>
+
+        <article class="project" data-cat="cloud">
+          <span class="tag">Cloud &amp; Security</span>
+          <h3>Cloud VPN for Secure Browsing</h3>
+          <p>A cloud-based VPN that encrypts and routes browsing traffic, verified at the packet level.</p>
+          <ul>
+            <li>Encryption and traffic routing through cloud infrastructure</li>
+            <li>Wireshark analysis of encryption/routing behaviour and connectivity troubleshooting</li>
+            <li>QR-based device configuration for quick client setup</li>
+          </ul>
+          <div class="stack"><span>Cloud</span><span>VPN</span><span>Encryption</span><span>Wireshark</span></div>
+        </article>
+
+        <article class="project" data-cat="servicenow">
+          <span class="tag">ServiceNow</span>
+          <h3>Leave Management System</h3>
+          <p>A ServiceNow scoped application built on a PDI, with secure role-based access from request to approval.</p>
+          <ul>
+            <li>Custom tables and forms with Business Rules</li>
+            <li>Multi-level approval workflows in Flow Designer</li>
+            <li>UI Policies by role and record state; ACLs and Record Producers for secure access</li>
+          </ul>
+          <div class="stack"><span>ServiceNow</span><span>Scoped app</span><span>Flow Designer</span><span>ACLs</span><span>Business Rules</span></div>
+        </article>
+
+        <article class="project" data-cat="ai">
+          <span class="tag">AI</span>
+          <h3>AI-Based Deepfake Detection System</h3>
+          <p>Classifies images and videos as real or fake using a convolutional neural network, served through a Flask interface.</p>
+          <ul>
+            <li>CNN model with OpenCV-based media handling</li>
+            <li>Flask interface for running predictions</li>
+            <li>Validated outputs with documented accuracy and confidence scores</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>OpenCV</span><span>Flask</span><span>CNN</span></div>
+        </article>
+
+        <article class="project" data-cat="software">
+          <span class="tag">Software</span>
+          <h3>E-commerce Product Search &amp; Price Comparison System</h3>
+          <p>A Django backend that aggregates product data and prices from external APIs for side-by-side comparison.</p>
+          <ul>
+            <li>External API integration for product data and pricing</li>
+            <li>User authentication and frontend integration</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Django</span><span>REST APIs</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="block" id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Credentials</p>
+        <h2>Certifications &amp; training</h2>
+        <p>Four professional certifications, two NPTEL courses, and two AICTE virtual internships.</p>
+      </div>
+      <div class="cred-grid">
+        <div class="cert-list">
+          <div class="cert reveal"><span class="badge">AWS</span><div><h3>AWS Cloud Practitioner</h3><p>Amazon Web Services</p></div></div>
+          <div class="cert reveal"><span class="badge">RH</span><div><h3>Red Hat Certified Enterprise Application Developer</h3><p>Red Hat</p></div></div>
+          <div class="cert reveal"><span class="badge">CSA</span><div><h3>ServiceNow Certified System Administrator</h3><p>ServiceNow (CSA)</p></div></div>
+          <div class="cert reveal"><span class="badge">CAD</span><div><h3>ServiceNow Certified Application Developer</h3><p>ServiceNow (CAD)</p></div></div>
+          <div class="cert reveal"><span class="badge">NPTEL</span><div><h3>Design and Analysis of Algorithms</h3><p>NPTEL</p></div></div>
+          <div class="cert reveal"><span class="badge">NPTEL</span><div><h3>Problem Solving through Programming in C</h3><p>NPTEL</p></div></div>
+        </div>
+        <div class="panel reveal">
+          <h3>Training</h3>
+          <p class="muted" style="margin-bottom:1.2rem">AICTE virtual internships:</p>
+          <ul class="timeline">
+            <li>
+              <span class="when">AICTE VIRTUAL INTERNSHIP</span>
+              <h3>Ethical Hacking</h3>
+              <p>Cybersecurity fundamentals, networking basics, and ethical hacking concepts.</p>
+            </li>
+            <li>
+              <span class="when">AICTE VIRTUAL INTERNSHIP</span>
+              <h3>AWS Cloud</h3>
+              <p>AWS cloud services and basic cloud concepts.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Education</p>
+        <h2>Academic background</h2>
+      </div>
+      <div class="panel reveal" style="max-width:52rem">
+        <ul class="timeline">
+          <li>
+            <span class="when">2022 – 2026</span>
+            <h3>B.Tech, Computer Science &amp; Engineering — KL University</h3>
+            <p>Guntur / Vaddeswaram, Andhra Pradesh · <strong>CGPA 9.65</strong> · Cybersecurity specialization · No active backlogs</p>
+          </li>
+          <li>
+            <span class="when">2019 – 2021</span>
+            <h3>Intermediate — Sri Chaitanya Junior College</h3>
+            <p>Guntur · Marks: 937</p>
+          </li>
+          <li>
+            <span class="when">2018 – 2019</span>
+            <h3>10th Grade — Narayana EM School</h3>
+            <p>Guntur, Andhra Pradesh · CGPA 9.7</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <div class="wrap">
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let’s build something secure, useful, and well-engineered.</h2>
+      <p>I’m available to join from <strong>January 2027</strong> and open to software engineering roles across backend, cloud security, ServiceNow, and AI-assisted development. The fastest way to reach me is email.</p>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:vamsiravilla308@gmail.com"><span>Email</span><strong>vamsiravilla308@gmail.com</strong></a>
+        <a class="contact-item" href="tel:+919381585209"><span>Phone</span><strong>+91 9381585209</strong></a>
+        <a class="contact-item" href="https://linkedin.com/in/vamsikrishnaravilla" target="_blank" rel="noopener"><span>LinkedIn</span><strong>linkedin.com/in/vamsikrishnaravilla ↗</strong></a>
+        <a class="contact-item" href="https://github.com/VamsiKrishna308" target="_blank" rel="noopener"><span>GitHub</span><strong>github.com/VamsiKrishna308 ↗</strong></a>
+      </div>
+      <p style="margin-top:1.2rem;font-size:.92rem">Guntur, Andhra Pradesh, India</p>
+      <div class="copy-row">
+        <a class="btn btn-solid" href="mailto:vamsiravilla308@gmail.com?subject=Opportunity%20for%20Vamsi%20Krishna">Send an email</a>
+        <button class="btn btn-ghost" type="button" id="copy-email">Copy email address</button>
+        <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Ravilla Vamsi Krishna</strong><br>Software Engineer | Java, Python, Backend, Cloud Security &amp; Generative AI</div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Project filters
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  var status = document.getElementById('filter-status');
+  var labels = {all:'all', software:'Software', cloud:'Cloud & Security', servicenow:'ServiceNow', ai:'AI'};
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+      var shown = 0;
+      projects.forEach(function(p){
+        var cats = (p.getAttribute('data-cat')||'').split(' ');
+        var show = f==='all' || cats.indexOf(f) !== -1;
+        p.hidden = !show;
+        if(show) shown++;
+      });
+      status.textContent = f==='all'
+        ? 'Showing all ' + shown + ' projects'
+        : 'Showing ' + shown + (shown===1?' project':' projects') + ' in ' + labels[f];
+    });
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-email');
+  var copyMsg = document.getElementById('copy-msg');
+  copyBtn.addEventListener('click', function(){
+    var email = 'vamsiravilla308@gmail.com';
+    function done(){ copyMsg.textContent = 'Copied: ' + email; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ copyMsg.textContent = email; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // Reveal on scroll (respecting reduced motion via CSS)
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
